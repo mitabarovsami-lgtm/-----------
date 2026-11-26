@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Clock</title>
+
+    <link rel="stylesheet" href="stayle.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-icon">◷</span>
+
+            <div>
+                <h1>Smart Clock</h1>
+                <p>Время под контролем</p>
+            </div>
+        </div>
+
+        <div class="live-date" id="todayDate"></div>
+    </header>
+
+    <section class="hero panel">
+
+        <div class="hero-info">
+            <span class="eyebrow">ТЕКУЩЕЕ ВРЕМЯ</span>
+
+            <div class="digital-clock" id="digitalClock">
+                00:00:00
+            </div>
+
+            <div class="timezone-label" id="localZone"></div>
+        </div>
+
+        <div class="analog-wrap">
+            <canvas id="analogClock" width="300" height="300"></canvas>
+        </div>
+
+    </section>
+
+    <nav class="tabs">
+
+        <button class="tab active" data-tab="world">
+            🌍 Мировое время
+        </button>
+
+        <button class="tab" data-tab="alarm">
+            🔔 Будильник
+        </button>
+
+        <button class="tab" data-tab="stopwatch">
+            ⏱ Секундомер
+        </button>
+
+        <button class="tab" data-tab="timer">
+            ⌛ Таймер
+        </button>
+
+    </nav>
+
+    <section class="content-panel panel">
+
+        <div class="tab-content active" id="world">
+
+            <h2>Мировое время</h2>
+
+            <div class="world-grid" id="worldGrid"></div>
+
+        </div>
+
+        <div class="tab-content" id="alarm">
+
+            <h2>Будильник</h2>
+
+            <form id="alarmForm" class="control-form">
+
+                <label>
+                    Время
+                    <input type="time" id="alarmTime" required>
+                </label>
+
+                <label>
+                    Название
+                    <input type="text" id="alarmLabel"
+                           placeholder="Например, Учёба">
+                </label>
+
+                <button class="primary-btn" type="submit">
+                    + Добавить будильник
+                </button>
+
+            </form>
+
+            <h3>Ваши будильники</h3>
+
+            <div id="alarmList" class="item-list">
+                Пока будильников нет
+            </div>
+
+        </div>
+
+        <div class="tab-content" id="stopwatch">
+
+            <h2>Секундомер</h2>
+
+            <div class="timer-face" id="stopwatchDisplay">
+                00:00.00
+            </div>
+
+            <div class="button-row">
+
+                <button class="primary-btn" id="swStart">
+                    ▶ Старт
+                </button>
+
+                <button class="secondary-btn" id="swLap" disabled>
+                    Круг
+                </button>
+
+                <button class="secondary-btn" id="swReset">
+                    Сброс
+                </button>
+
+            </div>
+
+            <h3>Круги</h3>
+
+            <div id="lapList" class="item-list">
+                Круги появятся здесь
+            </div>
+
+        </div>
+
+        <div class="tab-content" id="timer">
+
+            <h2>Таймер</h2>
+
+            <div class="timer-inputs">
+
+                <label>
+                    Минуты
+                    <input type="number" id="timerMinutes"
+                           min="0" max="999" value="5">
+                </label>
+
+                <label>
+                    Секунды
+                    <input type="number" id="timerSeconds"
+                           min="0" max="59" value="0">
+                </label>
+
+            </div>
+
+            <div class="timer-face" id="timerDisplay">
+                05:00
+            </div>
+
+            <div class="progress-track">
+                <div id="timerProgress"></div>
+            </div>
+
+            <div class="button-row">
+
+                <button class="primary-btn" id="timerStart">
+                    ▶ Запустить
+                </button>
+
+                <button class="secondary-btn" id="timerPause" disabled>
+                    Пауза
+                </button>
+
+                <button class="secondary-btn" id="timerReset">
+                    Сброс
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        Smart Clock · HTML · CSS · JavaScript
+    </footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

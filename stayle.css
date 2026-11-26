@@ -1,0 +1,314 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0b1020;
+    color: #f3f6ff;
+    font-family: Arial, sans-serif;
+}
+
+.app-shell {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand-icon {
+    background: #7c8cff;
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 25px;
+}
+
+.brand h1 {
+    margin: 0;
+}
+
+.brand p {
+    color: #91a0bf;
+    margin-top: 5px;
+}
+
+.live-date {
+    color: #91a0bf;
+}
+
+.panel {
+    background: #141c31;
+    border: 1px solid #293653;
+    border-radius: 22px;
+    padding: 30px;
+    margin-bottom: 20px;
+}
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.eyebrow {
+    color: #55d6be;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.digital-clock {
+    font-size: 70px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.timezone-label {
+    color: #91a0bf;
+}
+
+.analog-wrap {
+    width: 300px;
+}
+
+canvas {
+    width: 100%;
+    height: auto;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.tab {
+    background: #141c31;
+    color: #91a0bf;
+    border: 1px solid #293653;
+    padding: 14px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.tab.active {
+    background: #7c8cff;
+    color: white;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.world-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.world-card {
+    background: #10182a;
+    border: 1px solid #293653;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.city {
+    color: #91a0bf;
+}
+
+.world-time {
+    font-size: 30px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.world-date {
+    color: #91a0bf;
+    font-size: 12px;
+}
+
+.control-form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: end;
+    background: #10182a;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #91a0bf;
+}
+
+input {
+    background: #202b45;
+    color: white;
+    border: 1px solid #354566;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+button {
+    cursor: pointer;
+}
+
+.primary-btn {
+    background: #7c8cff;
+    color: white;
+    border: none;
+    padding: 13px 18px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.secondary-btn {
+    background: #273451;
+    color: white;
+    border: 1px solid #354565;
+    padding: 12px 18px;
+    border-radius: 10px;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.list-item {
+    background: #10182a;
+    border: 1px solid #293653;
+    padding: 15px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.delete-btn {
+    background: #392435;
+    color: #ff9bac;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.empty-state {
+    color: #91a0bf;
+}
+
+.timer-face {
+    text-align: center;
+    font-size: 75px;
+    font-weight: bold;
+    margin: 30px 0;
+}
+
+.button-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.timer-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.timer-inputs input {
+    width: 110px;
+    text-align: center;
+}
+
+.progress-track {
+    height: 8px;
+    max-width: 500px;
+    margin: 0 auto 25px;
+    background: #273451;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#timerProgress {
+    height: 100%;
+    width: 100%;
+    background: #55d6be;
+}
+
+footer {
+    text-align: center;
+    color: #657391;
+    padding: 20px;
+}
+
+@media (max-width: 700px) {
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .digital-clock {
+        font-size: 50px;
+    }
+
+    .world-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .world-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tabs {
+        flex-direction: column;
+    }
+
+    .tab {
+        width: 100%;
+    }
+
+}
